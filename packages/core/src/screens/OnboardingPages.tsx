@@ -55,7 +55,7 @@ export const createCarouselStyle = (OnboardingTheme: any) => {
       ...OnboardingTheme.pagerDotInactive,
       height: 15,
       width: 15,
-      borderRadius:15,
+      borderRadius:15, 
     },
     pagerPosition: {
       position: 'relative',
