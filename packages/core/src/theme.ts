@@ -2,6 +2,7 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { SvgProps } from 'react-native-svg'
 
 import Arrow from './assets/icons/large-arrow.svg'
+import BackArrow from './assets/img/arrow.svg'
 import IconDelete from './assets/icons/trash.svg'
 import IconEdit from './assets/icons/pencil.svg'
 import IconCode from './assets/icons/code.svg'
@@ -9,6 +10,8 @@ import EmptyWalletIcon from './assets/icons/empty-wallet.svg'
 import ActivityIndicator from './assets/img/activity-indicator-circle.svg'
 import AppLockout from './assets/img/app-lockout.svg'
 import Biometrics from './assets/img/biometric.svg'
+import Fingerprint from './assets/img/fingerprint.svg'
+import CarbonDelete from './assets/img/carbon_delete.svg'
 import ContactBook from './assets/img/contact-book.svg'
 import CredentialDeclined from './assets/img/credential-declined.svg'
 import DeleteNotification from './assets/img/delete-notification.svg'
@@ -57,6 +60,7 @@ import CredentialIconFilled from './assets/img/credential-icon-filled.svg'
 import CredentialIconOutline from './assets/img/credential-icon-outline.svg'
 import NotificationBellFilled from './assets/img/notification-bell-filled.svg'
 import NotificationBellOutline from './assets/img/notification-bell-outline.svg'
+
 import TabThreeFocusedIcon from './assets/img/wallet-icon.svg'
 import TabThreeIcon from './assets/img/wallet-icon-outline.svg'
 import React from 'react'
@@ -80,12 +84,15 @@ export interface ISVGAssets {
   activityIndicator: React.FC<SvgProps>
   appLockout: React.FC<SvgProps>
   biometrics: React.FC<SvgProps>
+  fingerprint: React.FC<SvgProps>
+  carbondelete: React.FC<SvgProps>
   contactBook: React.FC<SvgProps>
   credentialDeclined: React.FC<SvgProps>
   deleteNotification: React.FC<SvgProps>
   emptyWallet: React.FC<SvgProps>
   logo: React.FC<SvgProps>
   proofRequestDeclined: React.FC<SvgProps>
+  arrowBack: React.FC<SvgProps>
   arrow: React.FC<SvgProps>
   iconCredentialOfferDark: React.FC<SvgProps>
   iconCredentialOfferLight: React.FC<SvgProps>
@@ -303,9 +310,9 @@ const NotificationColors: INotificationColors = {
   successBorder: '#2E8540',
   successIcon: '#2E8540',
   successText: '#FFFFFF',
-  info: '#313132',
+  info: '#CBE1F4',
   infoBorder: '#0099FF',
-  infoIcon: '#0099FF',
+  infoIcon: '#000000',
   infoText: '#FFFFFF',
   warn: '#313132',
   warnBorder: '#FCBA19',
@@ -534,7 +541,7 @@ export function createButtonsTheme(theme: { ColorPalette: IColorPalette; TextThe
     },
     tertiaryText: {
       ...theme.TextTheme.bold,
-      color: theme.ColorPalette.brand.primary,
+      color: '#292929',
       textAlign: 'center',
     },
     tertiaryTextDisabled: {
@@ -587,71 +594,77 @@ export function createButtonsTheme(theme: { ColorPalette: IColorPalette; TextThe
   const viewStyles = StyleSheet.create({
     critical: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primary,
     },
     criticalDisabled: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primaryDisabled,
     },
     primary: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primary,
     },
     primaryDisabled: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primaryDisabled,
     },
     secondary: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       borderWidth: 2,
       borderColor: theme.ColorPalette.brand.primary,
     },
     secondaryDisabled: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       borderWidth: 2,
       borderColor: theme.ColorPalette.brand.secondaryDisabled,
     },
     tertiary: {
       padding: 20,
+      borderRadius: 15,
+      borderWidth: 2,
+      borderColor:'#292929'
     },
     tertiaryDisabled: {
       padding: 20,
+      borderRadius: 15,
+      borderWidth: 2,
+      borderColor: theme.ColorPalette.brand.tertiaryDisabled,
     },
     modalCritical: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primary,
     },
     modalCriticalDisabled: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primaryDisabled,
     },
     modalPrimary: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.modalPrimary,
     },
     modalPrimaryDisabled: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primaryDisabled,
     },
     modalSecondary: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       borderWidth: 2,
       borderColor: theme.ColorPalette.brand.modalPrimary,
     },
     modalSecondaryDisabled: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       borderWidth: 2,
       borderColor: theme.ColorPalette.brand.secondaryDisabled,
     },
@@ -1141,21 +1154,21 @@ export type IPINEnterTheme = typeof PINEnterTheme
 export function createPINInputTheme(theme: { ColorPalette: IColorPalette }): IPINInputTheme {
   const textStyles = StyleSheet.create({
     cellText: {
-      color: theme.ColorPalette.brand.text,
+      color: '#2B2B2B',
     },
     icon: {
-      color: theme.ColorPalette.brand.headerIcon,
+      color:'#2B2B2B',
     },
   })
 
   const viewStyles = StyleSheet.create({
     cell: {
       backgroundColor: theme.ColorPalette.brand.secondaryBackground,
-      borderColor: theme.ColorPalette.brand.secondary,
+     borderColor: '#2B2B2B', 
       borderWidth: 1,
     },
     focussedCell: {
-      borderColor: theme.ColorPalette.brand.headerIcon,
+      borderColor: '#2B2B2B',
     },
     codeFieldRoot: {
       justifyContent: 'flex-start',
@@ -1168,7 +1181,7 @@ export function createPINInputTheme(theme: { ColorPalette: IColorPalette }): IPI
       paddingVertical: 4,
       alignItems: 'center',
       backgroundColor: theme.ColorPalette.brand.secondaryBackground,
-      borderColor: theme.ColorPalette.brand.secondary,
+      borderColor: '#07489E',
       borderWidth: 1,
     },
   })
@@ -1197,12 +1210,15 @@ export const Assets = {
     activityIndicator: ActivityIndicator,
     appLockout: AppLockout,
     biometrics: Biometrics,
+    fingerprint: Fingerprint,
+    carbondelete: CarbonDelete,
     credentialDeclined: CredentialDeclined,
     deleteNotification: DeleteNotification,
     emptyWallet: EmptyWallet,
     contactBook: ContactBook,
     logo: Logo,
     proofRequestDeclined: ProofRequestDeclined,
+    arrowBack: BackArrow,
     arrow: Arrow,
     iconCredentialOfferDark: IconCredentialOfferDark,
     iconCredentialOfferLight: IconCredentialOfferLight,

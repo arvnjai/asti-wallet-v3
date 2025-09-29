@@ -30,8 +30,8 @@ const InfoTextBox: React.FC<TextBoxProps> = ({
   const styles = StyleSheet.create({
     container: {
       padding: 10,
-      borderRadius: 5,
-      borderWidth: 1,
+      borderRadius: 15,
+
       backgroundColor: '#CBE1F4',
       borderColor: '#CBE1F4',
       ...style,
@@ -45,7 +45,7 @@ const InfoTextBox: React.FC<TextBoxProps> = ({
       alignSelf: 'center',
       flex: 1,
       flexWrap: 'wrap',
-      color: ColorPalette.notification.infoText,
+      color: '#000000',
       ...textStyle,
     },
     iconContainer: {

@@ -17,6 +17,7 @@ const iconSize = 30
 
 export enum InfoBoxType {
   Info,
+  InfoRed,
   Success,
   Warn,
   Error,
@@ -67,9 +68,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({
   const styles = StyleSheet.create({
     container: {
       backgroundColor: ColorPalette.brand.modalPrimaryBackground,
-      borderColor: ColorPalette.notification.infoBorder,
-      borderRadius: 5,
-      borderWidth: 1,
+      borderRadius: 15,
       padding: 10,
       minWidth: width - 2 * 25,
     },
@@ -80,7 +79,6 @@ const InfoBox: React.FC<InfoBoxProps> = ({
     },
     bodyContainer: {
       flexDirection: 'column',
-      marginLeft: 10 + iconSize,
       paddingHorizontal: 5,
       paddingBottom: 5,
       flexGrow: 0,
@@ -114,8 +112,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({
       iconColor = ColorPalette.notification.infoIcon
       styles.container = {
         ...styles.container,
-        backgroundColor: ColorPalette.notification.info,
-        borderColor: ColorPalette.notification.infoBorder,
+        backgroundColor: ColorPalette.notification.info,       
       }
       styles.headerText = {
         ...styles.headerText,
@@ -127,13 +124,29 @@ const InfoBox: React.FC<InfoBoxProps> = ({
       }
       break
 
+      case InfoBoxType.InfoRed:
+      iconName = 'info'
+      iconColor = '#97201E'
+      styles.container = {
+        ...styles.container,
+        backgroundColor: '#FFFFFF',
+      }
+      styles.headerText = {
+        ...styles.headerText,
+        color: '#97201E',
+      }
+      styles.bodyText = {
+        ...styles.bodyText,
+        color:'#000000',
+      }
+      break
+
     case InfoBoxType.Success:
       iconName = 'check-circle'
       iconColor = ColorPalette.notification.successIcon
       styles.container = {
         ...styles.container,
-        backgroundColor: ColorPalette.notification.success,
-        borderColor: ColorPalette.notification.successBorder,
+        backgroundColor: ColorPalette.notification.success,        
       }
       styles.headerText = {
         ...styles.headerText,
@@ -150,8 +163,7 @@ const InfoBox: React.FC<InfoBoxProps> = ({
       iconColor = ColorPalette.notification.warnIcon
       styles.container = {
         ...styles.container,
-        backgroundColor: ColorPalette.notification.warn,
-        borderColor: ColorPalette.notification.warnBorder,
+        backgroundColor: ColorPalette.notification.warn,       
       }
       styles.headerText = {
         ...styles.headerText,
@@ -169,7 +181,6 @@ const InfoBox: React.FC<InfoBoxProps> = ({
       styles.container = {
         ...styles.container,
         backgroundColor: ColorPalette.notification.error,
-        borderColor: ColorPalette.notification.errorBorder,
       }
       styles.headerText = {
         ...styles.headerText,

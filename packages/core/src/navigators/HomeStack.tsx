@@ -27,7 +27,7 @@ const HomeStack: React.FC = () => {
         options={() => ({
           title: '',
           headerRight: () => (historyEnabled ? <HistoryMenu /> : null),
-             headerLeft: () => {
+            headerLeft: () => {
               return (
                 <View style={{flexDirection: 'row', flex: 1, width: 180,}}>
                   <SettingsMenu />

@@ -83,9 +83,8 @@ export function TourBox(props: TourBoxProps): ReactElement {
 
   const styles = StyleSheet.create({
     container: {
-      backgroundColor: ColorPalette.notification.info,
-      borderColor: ColorPalette.notification.infoBorder,
-      borderRadius: 5,
+      backgroundColor: '#FFFFFF',
+      borderColor:'#FFFFFF',
       borderWidth: 1,
       padding: 20,
       flex: 1,
@@ -99,9 +98,8 @@ export function TourBox(props: TourBoxProps): ReactElement {
       flexGrow: 1,
     },
     headerText: {
-      ...TextTheme.headingThree,
+      ...TextTheme.headingFour,
       alignSelf: 'flex-start',
-      color: ColorPalette.notification.infoText,
     },
     dismissIcon: {
       alignSelf: 'flex-end',
@@ -116,23 +114,24 @@ export function TourBox(props: TourBoxProps): ReactElement {
     },
     navText: {
       ...TextTheme.bold,
-      color: ColorPalette.brand.primary,
+      color: '#0B1D34',
     },
     pagerContainer: {
       flexDirection: 'row',
       alignSelf: 'center',
     },
     pagerDot: {
-      ...OnboardingTheme.pagerDot,
-      borderWidth: 1,
+      borderColor:'#07489E',
+      borderWidth: 2,
       borderStyle: 'solid',
-      width: 10,
-      height: 10,
-      borderRadius: 5,
+      width: 13,
+      height: 13,
+      borderRadius: 13,
       marginHorizontal: 5,
+    
     },
     pagerDotActive: {
-      backgroundColor: OnboardingTheme.pagerDotActive.color,
+      backgroundColor: '#07489E',
     },
     pagerDotInactive: {
       backgroundColor: 'transparent',
@@ -205,8 +204,9 @@ export function TourBox(props: TourBoxProps): ReactElement {
           </TouchableOpacity>
         </View>
       </View>
-      <View style={styles.body}>{children}</View>
-
+      <View style={styles.body}>
+        {children}
+      </View>
       {(!hideLeft || !hideRight) && (
         <View style={styles.footerContainer}>
           <View>
