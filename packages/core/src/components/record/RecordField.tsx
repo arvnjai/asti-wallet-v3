@@ -23,6 +23,7 @@ interface RecordFieldProps {
   onToggleViewPressed?: () => void
   fieldLabel?: (field: Field) => React.ReactElement | null
   fieldValue?: (field: Field) => React.ReactElement | null
+  issuer?: string
 }
 
 export const validEncoding = 'base64'
@@ -39,6 +40,7 @@ export const AttributeValue: React.FC<AttributeValueParams> = ({ field, style, s
   const styles = StyleSheet.create({
     text: {
       ...ListItems.recordAttributeText,
+      fontSize: 14,
     },
   })
   if (
@@ -73,7 +75,7 @@ const RecordField: React.FC<RecordFieldProps> = ({
     container: {
       ...ListItems.recordContainer,
       paddingHorizontal: bundleResolver.getBrandingOverlayType() === BrandingOverlayType.Branding10 ? 25 : 16,
-      paddingTop: 16,
+      paddingTop: 3,
     },
     border: {
       ...ListItems.recordBorder,
@@ -87,10 +89,10 @@ const RecordField: React.FC<RecordFieldProps> = ({
     valueContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      paddingTop: 5,
+      paddingTop: 1,
     },
     fieldLabel: {
-      flex: 3,
+      flex: 2,
     },
     fieldValue: {
       flex: 1,
@@ -110,7 +112,7 @@ const RecordField: React.FC<RecordFieldProps> = ({
           {fieldLabel ? (
             fieldLabel(field)
           ) : (
-            <ThemedText style={ListItems.recordAttributeLabel} testID={testIdWithKey('AttributeName')}>
+            <ThemedText style={[ListItems.recordAttributeLabel, {fontWeight: 'bold', fontSize: 16,}]} testID={testIdWithKey('AttributeName')}>
               {field.label ?? startCase(field.name || '')}
             </ThemedText>
           )}

@@ -9,6 +9,8 @@ export enum ButtonType {
   ModalPrimary,
   ModalSecondary,
   ModalTertiary,
+  Decline,
+  CredDecline
 }
 
 export interface ButtonProps extends React.PropsWithChildren {

@@ -15,7 +15,7 @@ import { useNavigation } from '@react-navigation/native'
 import { StackNavigationProp } from '@react-navigation/stack'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DeviceEventEmitter, StyleSheet, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { Pressable, DeviceEventEmitter, StyleSheet, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
 import Icon from 'react-native-vector-icons/MaterialIcons'
 
 import { EventTypes, hitSlop } from '../../constants'
@@ -128,7 +128,6 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({
     bodyContainer: {
       flexGrow: 1,
       flexDirection: 'column',
-      marginLeft: 10 + iconSize,
       paddingHorizontal: 5,
       paddingBottom: 5,
     },
@@ -136,9 +135,11 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({
       flexGrow: 1,
       alignSelf: 'center',
       flex: 1,
+      fontSize: 15,
     },
     bodyText: {
       flexShrink: 1,
+      fontSize: 14,
       marginVertical: 15,
       paddingBottom: 10,
     },
@@ -263,7 +264,7 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({
           details = {
             type: InfoBoxType.Info,
             title: t('CredentialOffer.NewCredentialOffer'),
-            body: `${name + (version ? ` v${version}` : '')}`,
+            body: `Issued by: ${name + (version ? ` v${version}` : '')}`,
             buttonTitle: undefined,
           }
           break
@@ -410,7 +411,7 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({
       case InfoBoxType.Success:
         setStyleConfig({
           containerStyle: {
-            backgroundColor: ColorPalette.notification.success,
+            backgroundColor: '#EDFBFF',
             borderColor: ColorPalette.notification.successBorder,
           },
           textStyle: {
@@ -450,11 +451,11 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({
       default:
         setStyleConfig({
           containerStyle: {
-            backgroundColor: ColorPalette.notification.info,
-            borderColor: ColorPalette.notification.infoBorder,
+            backgroundColor: '#EDFBFF',
+            borderColor: '#CFCFCF',
           },
           textStyle: {
-            color: ColorPalette.notification.infoText,
+            color: 'black',
           },
           iconColor: ColorPalette.notification.infoIcon,
           iconName: 'info',
@@ -464,48 +465,43 @@ const NotificationListItem: React.FC<NotificationListItemProps> = ({
 
   return (
     <View style={[styles.container, styleConfig.containerStyle]} testID={testIdWithKey('NotificationListItem')}>
-      <View style={styles.headerContainer}>
-        <View style={styles.icon}>
-          <Icon accessible={false} name={styleConfig.iconName} size={iconSize} color={styleConfig.iconColor} />
+      <Pressable onPress={action}>
+        <View style={styles.headerContainer}>
+          {/* <View style={styles.icon}>
+            <Icon accessible={false} name={styleConfig.iconName} size={iconSize} color={styleConfig.iconColor} />
+          </View> */}
+          <ThemedText
+            variant="bold"
+            style={[styles.headerText, styleConfig.textStyle]}
+            testID={testIdWithKey('HeaderText')}
+          >
+            {details.title}
+          </ThemedText>
+          {[
+            NotificationType.BasicMessage,
+            NotificationType.Custom,
+            NotificationType.ProofRequest,
+            NotificationType.CredentialOffer,
+          ].includes(notificationType) && (
+            <View>
+              <TouchableOpacity
+                accessibilityLabel={t('Global.Dismiss')}
+                accessibilityRole={'button'}
+                testID={testIdWithKey(`Dismiss${notificationType}`)}
+                onPress={closeAction}
+                hitSlop={hitSlop}
+              >
+                <Icon name={'close'} size={iconSize} color={styleConfig.iconColor} />
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
-        <ThemedText
-          variant="bold"
-          style={[styles.headerText, styleConfig.textStyle]}
-          testID={testIdWithKey('HeaderText')}
-        >
-          {details.title}
-        </ThemedText>
-        {[
-          NotificationType.BasicMessage,
-          NotificationType.Custom,
-          NotificationType.ProofRequest,
-          NotificationType.CredentialOffer,
-        ].includes(notificationType) && (
-          <View>
-            <TouchableOpacity
-              accessibilityLabel={t('Global.Dismiss')}
-              accessibilityRole={'button'}
-              testID={testIdWithKey(`Dismiss${notificationType}`)}
-              onPress={closeAction}
-              hitSlop={hitSlop}
-            >
-              <Icon name={'close'} size={iconSize} color={styleConfig.iconColor} />
-            </TouchableOpacity>
-          </View>
-        )}
-      </View>
-      <View style={styles.bodyContainer}>
-        <ThemedText style={[styles.bodyText, styleConfig.textStyle]} testID={testIdWithKey('BodyText')}>
-          {details.body}
-        </ThemedText>
-        <Button
-          title={details.buttonTitle ?? t('Global.View')}
-          accessibilityLabel={details.buttonTitle ?? t('Global.View')}
-          testID={testIdWithKey(`View${notificationType}${isReceivedProof ? 'Received' : ''}`)}
-          buttonType={ButtonType.Primary}
-          onPress={action}
-        />
-      </View>
+        <View style={styles.bodyContainer}>
+          <ThemedText style={[styles.bodyText, styleConfig.textStyle]} testID={testIdWithKey('BodyText')}>
+            {details.body}
+          </ThemedText>
+        </View>
+      </Pressable>
       {commonRemoveModal()}
     </View>
   )

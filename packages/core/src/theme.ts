@@ -559,6 +559,21 @@ export function createButtonsTheme(theme: { ColorPalette: IColorPalette; TextThe
       color: theme.ColorPalette.brand.buttonText,
       textAlign: 'center',
     },
+    credDeclineText: {
+      ...theme.TextTheme.bold,
+      color: '#97201E',
+      textAlign: 'center',
+    },
+    credDeclineCriticalText: {
+      ...theme.TextTheme.bold,
+      color: theme.ColorPalette.brand.buttonText,
+      textAlign: 'center',
+    },
+    credDeclineTextDisabled: {
+      ...theme.TextTheme.bold,
+      color: theme.ColorPalette.brand.buttonText,
+      textAlign: 'center',
+    },
     modalPrimaryText: {
       ...theme.TextTheme.bold,
       color: theme.ColorPalette.brand.buttonText,
@@ -640,6 +655,13 @@ export function createButtonsTheme(theme: { ColorPalette: IColorPalette; TextThe
       padding: 20,
       borderRadius: 15,
       backgroundColor: theme.ColorPalette.brand.primary,
+    },
+    credDecline: {
+      padding: 20,
+      borderRadius: 10,
+      backgroundColor: 'white',
+      borderColor: theme.ColorPalette.brand.primary,
+      borderWidth: 1,
     },
     modalCriticalDisabled: {
       padding: 20,

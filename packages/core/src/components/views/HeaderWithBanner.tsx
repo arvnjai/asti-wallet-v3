@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { View, Text } from 'react-native'
 import { StackHeaderProps, Header } from '@react-navigation/stack'
 import { useServices, TOKENS } from '../../container-api'
 
@@ -8,7 +8,7 @@ const HeaderWithBanner: React.FC<StackHeaderProps> = (props) => {
 
   return (
     <View>
-      <Header {...props} />
+      <Header {...props}/>
       <NotificationBanner />
     </View>
   )

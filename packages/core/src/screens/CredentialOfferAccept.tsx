@@ -3,7 +3,7 @@ import { useCredentialById } from '@credo-ts/react-hooks'
 import { useNavigation } from '@react-navigation/native'
 import React, { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AccessibilityInfo, ScrollView, StyleSheet, View } from 'react-native'
+import { AccessibilityInfo, ScrollView, StyleSheet, View, Text } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import Button, { ButtonType } from '../components/buttons/Button'
@@ -121,7 +121,10 @@ const CredentialOfferAccept: React.FC<CredentialOfferAcceptProps> = ({ visible, 
     <SafeAreaModal visible={visible} transparent={true} animationType={'none'}>
       <SafeAreaView style={{ ...ListItems.credentialOfferBackground }}>
         <ScrollView style={styles.container}>
+          <Text>Testing Hey in CredentialOffer 123</Text>
+            
           <View style={styles.messageContainer}>
+            <Text>Testing Hey in CredentialOfferAccept</Text>
             {credentialDeliveryStatus === DeliveryStatus.Pending && (
               <ThemedText
                 style={[ListItems.credentialOfferTitle, styles.messageText]}

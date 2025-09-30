@@ -53,7 +53,7 @@ const HomeFooterView: React.FC<HomeFooterViewProps> = ({ children }) => {
     if (typeof credentialCount === 'undefined' && credentialCount >= 0) {
       throw new Error('Credential count cannot be undefined')
     }
-
+  
     let credentialMsg
     let scanReminder
 
@@ -80,7 +80,7 @@ const HomeFooterView: React.FC<HomeFooterViewProps> = ({ children }) => {
 
     return (
       <>
-        <View style={
+        {/* <View style={
           [styles.imageContainer, {
             height: "50%",
             width: "100%",
@@ -119,7 +119,7 @@ const HomeFooterView: React.FC<HomeFooterViewProps> = ({ children }) => {
               navigation.navigate(Stacks.ConnectStack, { screen: Screens.Scan })
             }}
           />
-        </View>
+        </View> */}
 
         {/* <View style={styles.messageContainer}>
           <ThemedText

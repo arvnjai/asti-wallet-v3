@@ -2,7 +2,7 @@ import { useIsFocused } from '@react-navigation/native'
 import { StackScreenProps } from '@react-navigation/stack'
 import React, { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FlatList, View, StyleSheet } from 'react-native'
+import { FlatList, View, StyleSheet, Text } from 'react-native'
 
 import { NotificationType } from '../components/listItems/NotificationListItem'
 import AppGuideModal from '../components/modals/AppGuideModal'
@@ -45,6 +45,18 @@ const Home: React.FC<HomeProps> = () => {
       marginBottom: 35,
     },
   })
+
+  const fakeNotificationData = [
+    {
+      type: 'BasicMessageRecord'
+    },
+    {
+      type: 'CredentialRecord'
+    },
+    {
+      type: 'ProofRequest'
+    }
+  ]
 
   const DisplayListItemType = useCallback(
     (item: any): React.ReactNode => {
@@ -151,7 +163,7 @@ const Home: React.FC<HomeProps> = () => {
               backgroundColor: ColorPalette.brand.secondaryBackground,
             }}
           >
-            {DisplayListItemType(item)}
+            {DisplayListItemType(item)} 
           </View>
         )}
       />

@@ -272,7 +272,7 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, credentia
         </View>
         {!loading && credential && (
           <View style={{ marginHorizontal: 15, marginBottom: 16 }}>
-            <CredentialCard credential={credential} />
+            {/* <CredentialCard credential={credential} /> */}
           </View>
         )}
       </>
@@ -308,7 +308,7 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, credentia
             title={t('Global.Decline')}
             accessibilityLabel={t('Global.Decline')}
             testID={testIdWithKey('DeclineCredentialOffer')}
-            buttonType={ButtonType.Secondary}
+            buttonType={ButtonType.CredDecline}
             onPress={toggleDeclineModalVisible}
             disabled={!buttonsVisible}
           />
@@ -319,7 +319,7 @@ const CredentialOffer: React.FC<CredentialOfferProps> = ({ navigation, credentia
 
   return (
     <SafeAreaView style={{ flexGrow: 1 }} edges={['bottom', 'left', 'right']}>
-      <Record fields={overlay.presentationFields || []} header={header} footer={footer} />
+      <Record issuedDate={credential?.createdAt} idName={overlay.metaOverlay?.name} issuer={credentialConnectionLabel || t('ContactDetails.AContact')} fields={overlay.presentationFields || []} header={header} footer={footer} />
       <CredentialOfferAccept visible={acceptModalVisible} credentialId={credentialId} />
       <CommonRemoveModal
         usage={ModalUsage.CredentialOfferDecline}

@@ -428,7 +428,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
               },
             ]}
           >
-            {overlay.metaOverlay?.name}
+            {overlay.metaOverlay?.name} Testing here in Credential 11
           </ThemedText>
         </View>
         {extraOverlayParameter && !displayItems && (
@@ -626,6 +626,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
         <CredentialCard11Logo noLogoText={logoText} overlay={overlay} elevated={elevated} />
         <CredentialCardPrimaryBody />
         <CredentialCardStatus status={status} />
+
       </View>
     )
     return (

@@ -203,6 +203,7 @@ const OpenIDCredentialCard: React.FC<CredentialCardProps> = ({
                 {display?.description}
               </Text>
             </View>
+            
           </View>
         </View>
       </View>
