@@ -22,6 +22,12 @@ const ButtonImplComponent = (
 ) => {
   const { Buttons, heavyOpacity } = useTheme()
   const buttonStyles = {
+    [ButtonType.CredDecline]: {
+      color: Buttons.credDecline,
+      colorDisabled: Buttons.credDeclineDisabled,
+      text: Buttons.credDeclineText,
+      textDisabled: Buttons.primaryTextDisabled,
+    },
     [ButtonType.Critical]: {
       color: Buttons.critical,
       colorDisabled: Buttons.criticalDisabled,
@@ -29,6 +35,12 @@ const ButtonImplComponent = (
       textDisabled: Buttons.criticalTextDisabled,
     },
     [ButtonType.Primary]: {
+      color: Buttons.primary,
+      colorDisabled: Buttons.primaryDisabled,
+      text: Buttons.primaryText,
+      textDisabled: Buttons.primaryTextDisabled,
+    },
+    [ButtonType.Decline]: {
       color: Buttons.primary,
       colorDisabled: Buttons.primaryDisabled,
       text: Buttons.primaryText,
@@ -87,7 +99,13 @@ const ButtonImplComponent = (
         buttonStyles[buttonType].color,
         disabled && buttonStyles[buttonType].colorDisabled,
         isActive &&
-          (buttonType === ButtonType.Secondary || buttonType === ButtonType.Tertiary) && {
+          (buttonType === ButtonType.CredDecline) ? {
+            backgroundColor: 'white',
+            color: 'red'
+          } :
+          (buttonType === ButtonType.Decline) ? {
+            backgroundColor: '#97201E',
+          } : (buttonType === ButtonType.Secondary || buttonType === ButtonType.Tertiary) && {
             backgroundColor: Buttons.primary.backgroundColor,
           },
       ]}

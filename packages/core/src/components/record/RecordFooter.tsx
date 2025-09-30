@@ -8,7 +8,7 @@ const RecordFooter: React.FC<React.PropsWithChildren> = ({ children }) => {
   const styles = StyleSheet.create({
     container: {
       backgroundColor: ColorPalette.brand.primaryBackground,
-      height: '100%',
+      // height: '100%',
     },
   })
   return <View style={styles.container}>{children}</View>

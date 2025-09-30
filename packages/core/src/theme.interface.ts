@@ -131,6 +131,15 @@ export interface IButtons {
     color: string
     textAlign: TextStyle['textAlign']
   }
+  credDeclineText?: TextStyle & {
+    color: string
+    textAlign: TextStyle['textAlign']
+  }
+  // Optional for backwards compatibility
+  credDeclineDisabled?: TextStyle & {
+    color: string
+    textAlign: TextStyle['textAlign']
+  }
   modalPrimaryText: TextStyle & {
     color: string
     textAlign: TextStyle['textAlign']
@@ -202,6 +211,11 @@ export interface IButtons {
     padding: number
   }
   modalCritical: ViewStyle & {
+    padding: number
+    borderRadius: number
+    backgroundColor: string
+  }
+  credDecline?: ViewStyle & {
     padding: number
     borderRadius: number
     backgroundColor: string

@@ -1,7 +1,7 @@
 import { CredentialExchangeRecord, MdocRecord, SdJwtVcRecord, W3cCredentialRecord } from '@credo-ts/core'
 import { Attribute, BrandingOverlayType, CredentialOverlay, Predicate } from '@bifold/oca/build/legacy'
 import React, { useEffect, useState } from 'react'
-import { ViewStyle } from 'react-native'
+import { ViewStyle, Text } from 'react-native'
 
 import { TOKENS, useServices } from '../../container-api'
 import { useTheme } from '../../contexts/theme'
@@ -83,6 +83,7 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
     const isBranding10 = bundleResolver.getBrandingOverlayType() === BrandingOverlayType.Branding10
     if (proof) {
       return (
+        <>
         <CredentialCard11
           displayItems={displayItems}
           style={isBranding10 ? { backgroundColor: ColorPalette.brand.secondaryBackground } : undefined}
@@ -97,6 +98,8 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
           credentialErrors={credentialErrors ?? []}
           brandingOverlayType={bundleResolver.getBrandingOverlayType()}
         />
+        <Text>Ey here</Text>
+        </>
       )
     }
 
@@ -105,6 +108,7 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
         return <CredentialCard10 credential={credential as CredentialExchangeRecord} style={style} onPress={onPress} />
       } else {
         return (
+          <>
           <CredentialCard11
             credential={credential as CredentialExchangeRecord}
             style={style}
@@ -113,10 +117,14 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
             brandingOverlayType={bundleResolver.getBrandingOverlayType()}
             elevated={bundleResolver.getBrandingOverlayType() === BrandingOverlayType.Branding11}
           />
+          <Text>Ey here 23</Text>
+         <Text>{bundleResolver.getBrandingOverlayType()}</Text>
+          </>
         )
       }
     } else {
       return (
+        <>
         <CredentialCard11
           credDefId={credDefId}
           schemaId={schemaId}
@@ -127,6 +135,8 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
           credentialErrors={credentialErrors ?? []}
           brandingOverlayType={bundleResolver.getBrandingOverlayType()}
         />
+        <Text>Ey here 3</Text>
+        </>
       )
     }
   }

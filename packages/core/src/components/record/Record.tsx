@@ -1,7 +1,7 @@
 import { BrandingOverlayType, Field } from '@bifold/oca/build/legacy'
 import React, { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FlatList, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 
 import { useTheme } from '../../contexts/theme'
 import { testIdWithKey } from '../../utils/testable'
@@ -17,10 +17,22 @@ export interface RecordProps {
   footer?: () => React.ReactElement | null
   fields: Field[]
   hideFieldValues?: boolean
+  issuer?: string
+  idName?: string
+  issuedDate?: Date
   field?: (field: Field, index: number, fields: Field[]) => React.ReactElement | null
 }
 
-const Record: React.FC<RecordProps> = ({ header, footer, fields, hideFieldValues = false, field = null }) => {
+const Record: React.FC<RecordProps> = ({ 
+  header,
+  footer,
+  fields,
+  hideFieldValues = false,
+  field = null,
+  issuer = '',
+  idName = '',
+  issuedDate
+}) => {
   const { t } = useTranslation()
   const [shown, setShown] = useState<boolean[]>([])
   const { ListItems, TextTheme } = useTheme()
@@ -48,52 +60,114 @@ const Record: React.FC<RecordProps> = ({ header, footer, fields, hideFieldValues
     hideAll()
   }, [hideAll])
 
+  const formatIssued = (d?: Date) => {
+    if (!d) return '';
+    const s = d.toLocaleString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      // timeZone: 'Asia/Manila', // ← uncomment if you want a fixed TZ
+    });
+    // Turn "AM/PM" into "Am/Pm"
+    return s.replace(/\b([AP])M\b/, '$1m');
+  };
   return (
-    <FlatList
-      data={fields}
-      keyExtractor={({ name }, index) => name || index.toString()}
-      showsVerticalScrollIndicator={false}
-      renderItem={({ item: attr, index }) =>
-        field ? (
-          field(attr, index, fields)
-        ) : (
-          <RecordField
-            field={attr}
-            hideFieldValue={hideFieldValues}
-            onToggleViewPressed={() => {
-              const newShowState = [...shown]
-              newShowState[index] = !shown[index]
-              setShown(newShowState)
-            }}
-            shown={hideFieldValues ? !!shown[index] : true}
-            hideBottomBorder={index === fields.length - 1}
-          />
-        )
-      }
-      ListHeaderComponent={
-        header ? (
-          <RecordHeader>
-            {header()}
-            {hideFieldValues ? (
-              <View style={styles.linkContainer}>
-                <TouchableOpacity
-                  style={styles.link}
-                  activeOpacity={1}
-                  onPress={hideAll}
-                  testID={testIdWithKey('HideAll')}
-                  accessible={true}
-                  accessibilityLabel={t('Record.HideAll')}
-                  accessibilityRole="button"
-                >
-                  <ThemedText style={ListItems.recordLink}>{t('Record.HideAll')}</ThemedText>
-                </TouchableOpacity>
-              </View>
-            ) : null}
-          </RecordHeader>
-        ) : null
-      }
-      ListFooterComponent={footer ? <RecordFooter>{footer()}</RecordFooter> : null}
-    />
+    <View
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        height: '100%'
+      }}
+    >
+      <View>
+        {header ? <View style={{backgroundColor: 'yellow'}}><RecordHeader>{header()}</RecordHeader></View> : null }
+        <View
+          style={{
+            marginHorizontal: '7%',
+            borderWidth: 2,
+            borderColor: 'black'
+          }}
+        >
+          <ThemedText style={{ marginHorizontal: '7%', fontWeight: 'bold',  marginTop: 8}}>{idName}</ThemedText>
+          <ThemedText style={{marginHorizontal: '7%', marginBottom: 12, fontSize: 14}}>{formatIssued(issuedDate)}</ThemedText>
+          {fields.map((attr, index,) => (
+              <RecordField
+                field={attr}
+                hideFieldValue={hideFieldValues}
+                onToggleViewPressed={() => {
+                  const newShowState = [...shown]
+                  newShowState[index] = !shown[index]
+                  setShown(newShowState)
+                }}
+                shown={hideFieldValues ? !!shown[index] : true}
+                hideBottomBorder={index === fields.length - 1}
+              />
+          ))}
+          
+          <ThemedText style={{
+            fontWeight: 'bold',
+            marginHorizontal: '8%',
+            marginBottom: 10,
+            fontSize: 16,
+          }}>
+            Issued By: <Text style={{fontWeight: 'normal', fontSize: 16}}>{issuer}</Text>
+          </ThemedText>      
+        </View>
+        
+        {/* <FlatList
+          data={fields}
+          keyExtractor={({ name }, index) => name || index.toString()}
+          showsVerticalScrollIndicator={false}
+          renderItem={({ item: attr, index }) =>
+            field ? (
+              field(attr, index, fields)
+            ) : (
+              <>
+              <RecordField
+                field={attr}
+                hideFieldValue={hideFieldValues}
+                onToggleViewPressed={() => {
+                  const newShowState = [...shown]
+                  newShowState[index] = !shown[index]
+                  setShown(newShowState)
+                }}
+                shown={hideFieldValues ? !!shown[index] : true}
+                hideBottomBorder={index === fields.length - 1}
+              />
+              </>
+            )
+          }
+          ListHeaderComponent={
+            header ? (
+              <RecordHeader>
+                {header()}
+                {hideFieldValues ? (
+                  <View style={styles.linkContainer}>
+                    <TouchableOpacity
+                      style={styles.link}
+                      activeOpacity={1}
+                      onPress={hideAll}
+                      testID={testIdWithKey('HideAll')}
+                      accessible={true}
+                      accessibilityLabel={t('Record.HideAll')}
+                      accessibilityRole="button"
+                    >
+                      <ThemedText style={ListItems.recordLink}>{t('Record.HideAll')}</ThemedText>
+                    </TouchableOpacity>
+                  </View>
+                ) : null}
+              </RecordHeader>
+            ) : null
+          }
+          ListFooterComponent={footer ? <RecordFooter>{footer()}</RecordFooter> : null}
+        /> */}
+      </View>
+      {footer ? <RecordFooter>{footer()}</RecordFooter> : null}
+    </View>
   )
 }
 

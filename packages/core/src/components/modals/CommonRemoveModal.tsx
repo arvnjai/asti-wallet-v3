@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Text, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native'
 import Collapsible from 'react-native-collapsible'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import Icon from 'react-native-vector-icons/MaterialIcons'
@@ -110,9 +110,12 @@ const CommonRemoveModal: React.FC<CommonRemoveModalProps> = ({ usage, visible, o
     },
     bodyText: {
       ...TextTheme.modalNormal,
+      color: 'black',
+      backgroundColor: 'red'
     },
     declineBodyText: {
       marginTop: 25,
+      color: 'black'
     },
   })
 
@@ -246,16 +249,15 @@ const CommonRemoveModal: React.FC<CommonRemoveModalProps> = ({ usage, visible, o
         )
       case ModalUsage.CredentialOfferDecline:
         return (
-          <View style={{ marginBottom: 25 }}>
-            <ThemedText variant="modalTitle" style={{ marginTop: 15 }}>
+          <View style={{ marginBottom: 25}}>
+            {/* <ThemedText variant="modalTitle" style={{ marginTop: 15 }}>
               {t('CredentialOffer.DeclineTitle')}
-            </ThemedText>
-            <ThemedText variant="modalNormal" style={{ marginVertical: 30 }}>
-              {extraDetails
-                ? t('CredentialOffer.DeclineParagraph1WithIssuerName', { issuer: extraDetails })
-                : t('CredentialOffer.DeclineParagraph1')}
-            </ThemedText>
-            <ThemedText variant="modalNormal">{t('CredentialOffer.DeclineParagraph2')}</ThemedText>
+            </ThemedText> */}
+            <Text style={{ marginVertical: 30, fontSize: 16, color: 'black' }}>
+                 {t('CredentialOffer.DeclineParagraph1')}
+            </Text>
+            <Text style={{ marginBottom: 30,  fontSize: 16, color: 'black' }}>{t('CredentialOffer.DeclineParagraph2')}</Text>
+            <Text style={{ fontSize: 16, color: 'black'}}>{t('CredentialOffer.DeclineParagraph3')}</Text>
           </View>
         )
       case ModalUsage.ProofRequestDecline:
@@ -314,7 +316,9 @@ const CommonRemoveModal: React.FC<CommonRemoveModalProps> = ({ usage, visible, o
                 testID={testIdForConfirmButton()}
                 onPress={onSubmit}
                 buttonType={
-                  usage === ModalUsage.ContactRemoveWithCredentials ? ButtonType.ModalPrimary : ButtonType.ModalCritical
+                  usage === 
+                    ModalUsage.ContactRemoveWithCredentials ? ButtonType.ModalPrimary : 
+                    ModalUsage.CredentialOfferDecline ? ButtonType.Decline : ButtonType.ModalCritical
                 }
               />
             </View>
