@@ -101,7 +101,6 @@ const ButtonImplComponent = (
         isActive &&
           (buttonType === ButtonType.CredDecline) ? {
             backgroundColor: 'white',
-            color: 'red'
           } :
           (buttonType === ButtonType.Decline) ? {
             backgroundColor: '#97201E',
