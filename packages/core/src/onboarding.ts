@@ -2,7 +2,7 @@ import { Agent } from '@credo-ts/core'
 import { OnboardingTask, Screens } from './types/navigators'
 
 import { Config } from './types/config'
-import { State } from './types/state'
+import { Onboarding, State } from './types/state'
 
 export const isPrefaceComplete = (didSeePreface: boolean, showPreface: boolean): OnboardingTask => {
   return { name: Screens.Preface, completed: (didSeePreface && showPreface) || !showPreface }
@@ -15,7 +15,9 @@ export const isUpdateCheckComplete = (): OnboardingTask => {
 export const isOnboardingTutorialComplete = (didCompleteTutorial: boolean): OnboardingTask => {
   return { name: Screens.Onboarding, completed: didCompleteTutorial }
 }
-
+export const isPINExplainedComplete = (didExplainPIN: boolean): OnboardingTask =>{
+  return { name: Screens.ExplainPIN, completed: didExplainPIN}
+}
 export const isPINCreationComplete = (didCreatePIN: boolean): OnboardingTask => {
   return { name: Screens.CreatePIN, completed: didCreatePIN }
 }
@@ -63,6 +65,7 @@ export const generateOnboardingWorkflowSteps = (
   const {
     didSeePreface,
     didCompleteTutorial,
+    didExplainPIN,
     didCreatePIN,
     didAgreeToTerms,
     didConsiderBiometry,
@@ -78,6 +81,7 @@ export const generateOnboardingWorkflowSteps = (
     isPrefaceComplete(didSeePreface, showPreface ?? false),
     isUpdateCheckComplete(),
     isOnboardingTutorialComplete(didCompleteTutorial),
+    isPINExplainedComplete(didExplainPIN),
     isPINCreationComplete(didCreatePIN),
     isTermsComplete(Number(didAgreeToTerms), termsVersion),
     isBiometryComplete(didConsiderBiometry),

@@ -4,6 +4,7 @@ export interface Onboarding {
   didSeePreface: boolean
   didCompleteTutorial: boolean
   didAgreeToTerms: boolean | string
+  didExplainPIN: boolean
   didCreatePIN: boolean
   didConsiderBiometry: boolean
   didConsiderPushNotifications: boolean

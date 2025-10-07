@@ -13,6 +13,14 @@ import { container } from 'tsyringe'
 describe('PINCreate Screen', () => {
   test('PIN create renders correctly', async () => {
     const main = new MainContainer(container.createChildContainer()).init()
+
+    const mockNavigation = {
+      navigate: jest.fn(),
+      dispatch: jest.fn(),
+      goBack: jest.fn(),
+      // Add other properties that are used by StackScreenProps if necessary
+  } as any
+
     const tree = render(
       <ContainerProvider value={main}>
         <StoreProvider
@@ -23,53 +31,22 @@ describe('PINCreate Screen', () => {
           <AuthContext.Provider value={authContext}>
             <PINCreate
               route={{} as any}
-              navigation={jest.fn() as any}
+              navigation={mockNavigation}
               setAuthenticated={jest.fn()}
-              explainedStatus={true}
             />
           </AuthContext.Provider>
         </StoreProvider>
       </ContainerProvider>
     )
 
-    // Causes RangeError: Invalid string length
-    // expect(tree).toMatchSnapshot()
-    const continueButton = await tree.queryByTestId(testIdWithKey('ContinueCreatePIN'))
-    expect(continueButton).toBeFalsy()
+    //Checking if there is a PIN inputs, confirm creation form if active
     const pinInput1 = tree.getByTestId(testIdWithKey('EnterPIN'))
     const pinInput2 = tree.getByTestId(testIdWithKey('ReenterPIN'))
     expect(pinInput1).not.toBe(null)
     expect(pinInput2).not.toBe(null)
-  })
 
-  test('PIN Explainer pops up correctly', async () => {
-    const main = new MainContainer(container.createChildContainer()).init()
-    const tree = render(
-      <ContainerProvider value={main}>
-        <StoreProvider
-          initialState={{
-            ...defaultState,
-          }}
-        >
-          <AuthContext.Provider value={authContext}>
-            <PINCreate
-              route={{} as any}
-              navigation={jest.fn() as any}
-              setAuthenticated={jest.fn()}
-              explainedStatus={false}
-            />
-          </AuthContext.Provider>
-        </StoreProvider>
-      </ContainerProvider>
-    )
-
-    // Causes RangeError: Invalid string length
-    // expect(tree).toMatchSnapshot()
-    const continueButton = tree.getByTestId(testIdWithKey('ContinueCreatePIN'))
-    expect(continueButton).not.toBe(null)
-    const pinInput1 = await tree.queryByTestId(testIdWithKey('EnterPIN'))
-    const pinInput2 = await tree.queryByTestId(testIdWithKey('ReenterPIN'))
-    expect(pinInput1).toBeFalsy()
-    expect(pinInput2).toBeFalsy()
+    // Check that the main continue button is present
+    const createPINButton = await tree.queryByTestId(testIdWithKey('CreatePIN'))
+    expect(createPINButton).toBeTruthy()
   })
 })

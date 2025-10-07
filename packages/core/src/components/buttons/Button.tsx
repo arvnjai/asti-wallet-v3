@@ -99,12 +99,12 @@ const ButtonImplComponent = (
         buttonStyles[buttonType].color,
         disabled && buttonStyles[buttonType].colorDisabled,
         isActive &&
-          (buttonType === ButtonType.CredDecline) ? {
+          (buttonType === ButtonType.CredDecline || buttonType === ButtonType.Secondary ) ? {
             backgroundColor: 'white',
           } :
           (buttonType === ButtonType.Decline) ? {
             backgroundColor: '#97201E',
-          } : (buttonType === ButtonType.Secondary || buttonType === ButtonType.Tertiary) && {
+          } : ( buttonType === ButtonType.Tertiary) && {
             backgroundColor: Buttons.primary.backgroundColor,
           },
       ]}

@@ -19,6 +19,7 @@ export const defaultState: State = {
     didSeePreface: false,
     didAgreeToTerms: false,
     didCompleteTutorial: false,
+    didExplainPIN: false,
     didCreatePIN: false,
     didConsiderPushNotifications: false,
     didConsiderBiometry: false,

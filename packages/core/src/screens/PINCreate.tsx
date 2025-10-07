@@ -39,10 +39,10 @@ import StepHeader from '../components/misc/StepHeader'
 
 interface PINCreateProps extends StackScreenProps<ParamListBase, Screens.CreatePIN> {
   setAuthenticated: (status: boolean) => void
-  explainedStatus: boolean
+  
 }
 
-const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, explainedStatus }) => {
+const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, navigation }) => {
   
   
   const { setPIN: setWalletPIN } = useAuth()
@@ -59,15 +59,15 @@ const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, explainedStatus
   const createPINButtonRef = useRef<TouchableOpacity>(null)
   const [modalVisible, setModalVisible] = useState(false)
 
-  const [PINExplainer, PINHeader, { showPINExplainer, preventScreenCapture }, Button, inlineMessages] = useServices([
-    TOKENS.SCREEN_PIN_EXPLAINER,
+  const [PINHeader, { preventScreenCapture }, Button, inlineMessages] = useServices([
+ 
     TOKENS.COMPONENT_PIN_HEADER,
     TOKENS.CONFIG,
     TOKENS.COMP_BUTTON,
     TOKENS.INLINE_ERRORS,
   ])
 
-  const [explained, setExplained] = useState(explainedStatus || showPINExplainer === false)
+  
   const { PINValidations, validatePINEntry, inlineMessageField1, inlineMessageField2, modalState, PINSecurity } =
     usePINValidation(PIN, PINTwo)
   usePreventScreenCapture(preventScreenCapture)
@@ -94,6 +94,7 @@ const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, explainedStatus
         dispatch({
           type: DispatchAction.DID_CREATE_PIN,
         })
+        navigation.navigate(Screens.Biometry as never)
       } catch (err: unknown) {
         const error = new BifoldError(
           t('Error.Title1040'),
@@ -105,7 +106,7 @@ const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, explainedStatus
         DeviceEventEmitter.emit(EventTypes.ERROR_ADDED, error)
       }
     },
-    [setWalletPIN, setAuthenticated, dispatch, t]
+    [setWalletPIN, setAuthenticated, dispatch, t,navigation]
   )
 
   const handleCreatePinTap = useCallback(async () => {
@@ -123,12 +124,12 @@ const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, explainedStatus
     return isLoading || PIN.length < minPINLength || PINTwo.length < minPINLength
   }, [isLoading, PIN, PINTwo, inlineMessages])
 
-  const continueCreatePIN = useCallback(() => {
+  /*const continueCreatePIN = useCallback(() => {
     setExplained(true)
-  }, [])
+  }, [])*/
 
 
-  return explained ? (
+  return(
     <KeyboardView keyboardAvoiding={false}>
       <View style={style.screenContainer}>
         <View style={style.contentContainer}>
@@ -192,7 +193,7 @@ const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, explainedStatus
                       }
                     }}
                   />
-          <ThemedText style={{ color: '##4A4A4A' }}>
+          <ThemedText style={{ color: '#4A4A4A' }}>
             {" "}
           </ThemedText>
           <TouchableOpacity onPress={() => setModalVisible(true)}>
@@ -231,8 +232,6 @@ const PINCreate: React.FC<PINCreateProps> = ({ setAuthenticated, explainedStatus
         </View>
       </View>
     </KeyboardView>
-  ) : (
-    <PINExplainer continueCreatePIN={continueCreatePIN} />
   )
 }
 

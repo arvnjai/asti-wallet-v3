@@ -25,6 +25,7 @@ enum OnboardingDispatchAction {
   DID_COMPLETE_TUTORIAL = 'onboarding/didCompleteTutorial',
   DID_AGREE_TO_TERMS = 'onboarding/didAgreeToTerms',
   DID_CREATE_PIN = 'onboarding/didCreatePIN',
+  DID_SEE_EXPLAINER = 'onboarding/didExplainPIN',
   DID_NAME_WALLET = 'onboarding/didNameWallet',
   DID_COMPLETE_ONBOARDING = 'onboarding/didCompleteOnboarding',
   ONBOARDING_VERSION = 'onboarding/onboardingVersion',
@@ -655,6 +656,18 @@ export const reducer = <S extends State>(state: S, action: ReducerAction<Dispatc
       const onboarding: OnboardingState = {
         ...state.onboarding,
         didAgreeToTerms: version ?? true,
+      }
+      const newState = {
+        ...state,
+        onboarding,
+      }
+      PersistentStorage.storeValueForKey(LocalStorageKeys.Onboarding, newState.onboarding)
+      return newState
+    }
+    case OnboardingDispatchAction.DID_SEE_EXPLAINER: {
+      const onboarding: OnboardingState = {
+        ...state.onboarding,
+        didExplainPIN: true
       }
       const newState = {
         ...state,
