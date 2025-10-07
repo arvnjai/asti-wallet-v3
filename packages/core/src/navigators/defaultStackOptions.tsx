@@ -21,9 +21,13 @@ export const DefaultScreenOptionsDictionary: ScreenOptionsType = {
     headerTintColor: 'white',
     gestureEnabled: true,
   },
+  [Screens.ExplainPIN]: {
+    headerBackTestID: testIdWithKey('Back'),
+  },
   [Screens.CreatePIN]: {
     headerBackTestID: testIdWithKey('Back'),
-    headerShown: false,
+    gestureEnabled: true,
+    headerShown: true,
   },
   [Screens.Terms]: {
     headerTintColor: OnboardingTheme.headerTintColor,
@@ -42,14 +46,13 @@ export const DefaultScreenOptionsDictionary: ScreenOptionsType = {
     headerBackTestID: testIdWithKey('Back'),
   },
   [Screens.Biometry]: {
-    headerTintColor: OnboardingTheme.headerTintColor,
+
     headerBackTestID: testIdWithKey('Back'),
-    headerShown: false,
+    
   },
   [Screens.ToggleBiometry]: {
     headerTintColor: OnboardingTheme.headerTintColor,
     headerBackTestID: testIdWithKey('Back'),
-    headerShown: false,
   },
   [Screens.Developer]: {
     headerTintColor: OnboardingTheme.headerTintColor,

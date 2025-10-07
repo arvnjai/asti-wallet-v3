@@ -22,7 +22,7 @@ import { State } from './types/state'
 import { NotificationReturnType, NotificationsInputProps } from './hooks/notifications'
 import { NotificationListItemProps } from './components/listItems/NotificationListItem'
 import { PINHeaderProps } from './components/misc/PINHeader'
-import { PINExplainerProps } from './screens/PINExplainer'
+import PINExplainerProps  from './screens/PINExplainer'
 import { CredentialListFooterProps } from './types/credential-list-footer'
 import { ContactListItemProps } from './components/listItems/ContactListItem'
 import { ContactCredentialListItemProps } from './components/listItems/ContactCredentialListItem'
@@ -187,7 +187,7 @@ export type TokenMapping = {
   [TOKENS.SCREEN_BIOMETRY]: React.FC
   [TOKENS.SCREEN_TOGGLE_BIOMETRY]: React.FC
   [TOKENS.SCREEN_ONBOARDING]: typeof Onboarding
-  [TOKENS.SCREEN_PIN_EXPLAINER]: React.FC<PINExplainerProps>
+  [TOKENS.SCREEN_PIN_EXPLAINER]: React.FC
   [TOKENS.HOOK_USE_AGENT_SETUP]: () => AgentSetupReturnType
   [TOKENS.FN_ONBOARDING_DONE]: FN_ONBOARDING_DONE
   [TOKENS.LOAD_STATE]: LoadStateFn

@@ -10,6 +10,7 @@ export enum Screens {
   Onboarding = 'About ASTI Wallet',
   Terms = 'Terms',
   Preface = 'Preface',
+  ExplainPIN = 'Explain PIN',
   CreatePIN = 'Create a PIN',
   ChangePIN = 'Change PIN',
   EnterPIN = 'Enter PIN',
@@ -106,6 +107,7 @@ export type TabStackParams = {
 export type OnboardingStackParams = {
   [Screens.Preface]: undefined
   [Screens.Onboarding]: undefined
+  [Screens.ExplainPIN]: undefined
   [Screens.CreatePIN]: { setAuthenticated: (status: boolean) => void } | undefined
   [Screens.Terms]: undefined
   [Screens.AttemptLockout]: undefined

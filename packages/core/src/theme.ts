@@ -290,7 +290,7 @@ const BrandColors = {
   link: '#07489E',
   text: GrayscaleColors.black,
   icon: GrayscaleColors.black,
-  headerIcon: GrayscaleColors.white,
+  headerIcon: 'black',
   headerText: GrayscaleColors.black,
   buttonText: GrayscaleColors.white,
   tabBarInactive: GrayscaleColors.black,

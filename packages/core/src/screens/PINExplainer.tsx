@@ -1,20 +1,35 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { StackScreenProps } from '@react-navigation/stack'
 
 import Button, { ButtonType } from '../components/buttons/Button'
 import BulletPoint from '../components/inputs/BulletPoint'
 import { useTheme } from '../contexts/theme'
 import { testIdWithKey } from '../utils/testable'
 import { ThemedText } from '../components/texts/ThemedText'
+import { OnboardingStackParams, Screens } from '../types/navigators'
+import { DispatchAction } from '../contexts/reducers/store'
+import { useStore } from '../contexts/store'
 
+type PINExplainerProps = StackScreenProps<OnboardingStackParams, Screens.ExplainPIN>
 
-export interface PINExplainerProps {
-  continueCreatePIN: () => void
-}
+const PINExplainer: React.FC<PINExplainerProps> = ({navigation }) => {
 
-const PINExplainer: React.FC<PINExplainerProps> = ({ continueCreatePIN }) => {
+  const [store, dispatch] = useStore()
+  const onCreateWallet = useCallback(() => { 
+    navigation.navigate(Screens.CreatePIN)
+
+    dispatch({
+      type: DispatchAction.DID_SEE_EXPLAINER,
+    })
+  },[navigation])
+
+  const onImportWallet = useCallback (() => {
+    navigation.navigate(Screens.CreatePIN)
+  },[navigation])
+
   const { t } = useTranslation()
   const { ColorPalette, TextTheme, Assets } = useTheme()
 
@@ -62,7 +77,7 @@ const PINExplainer: React.FC<PINExplainerProps> = ({ continueCreatePIN }) => {
               title={t('PINCreate.Explainer.CreateWallet')}
               accessibilityLabel={t('PINCreate.Explainer.CreateWallet')}
               testID={testIdWithKey('ContinueCreatePIN')}
-              onPress={continueCreatePIN}
+              onPress={onCreateWallet}
               buttonType={ButtonType.Primary}
             />  
           </View>
@@ -71,9 +86,9 @@ const PINExplainer: React.FC<PINExplainerProps> = ({ continueCreatePIN }) => {
               title={t('PINCreate.Explainer.ImportWallet')}
               accessibilityLabel={t('PINCreate.Explainer.ImportWallet')}
               testID={testIdWithKey('ContinueCreatePIN')}
-              onPress={continueCreatePIN}
+              onPress={onImportWallet}
               buttonType={ButtonType.Secondary}
-            />  
+            />
           </View>
         </View>   
     </SafeAreaView>

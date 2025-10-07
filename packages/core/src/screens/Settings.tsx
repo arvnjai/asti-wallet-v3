@@ -122,7 +122,7 @@ const Settings: React.FC<SettingsProps> = ({ navigation }) => {
     },*/
     {
       header: {
-        icon: { name: 'settings' },
+        icon: { name: '' },
         title: t('Settings.AppSettings'),
       },
       data: [

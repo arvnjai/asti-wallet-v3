@@ -9,19 +9,22 @@ import { useAuth } from '../contexts/auth'
 import { DispatchAction } from '../contexts/reducers/store'
 import { useStore } from '../contexts/store'
 import { testIdWithKey } from '../utils/testable'
+import navigationContext from '../../__tests__/contexts/navigation'
+import { useNavigation } from '@react-navigation/native'
 
 const Biometry: React.FC = () => {
   const [store, dispatch] = useStore()
   const { t } = useTranslation()
   const { commitWalletToKeychain } = useAuth()
+  const navigation = useNavigation()
   const [biometryEnabled, setBiometryEnabled] = useState(store.preferences.useBiometry)
   const [continueEnabled, setContinueEnabled] = useState(true)
   const { ButtonLoading } = useAnimatedComponents()
 
   const continueTouched = useCallback(async () => {
     setContinueEnabled(false)
-
     await commitWalletToKeychain(biometryEnabled)
+
 
     dispatch({
       type: DispatchAction.USE_BIOMETRY,
@@ -45,6 +48,16 @@ const Biometry: React.FC = () => {
           disabled={!continueEnabled}
         >
           {!continueEnabled && <ButtonLoading />}
+        </Button>
+
+        <Button
+          title={t('Global.Continue')}
+          accessibilityLabel={'Continue'}
+          testID={testIdWithKey('Continue')}
+          onPress={()=> navigation.goBack()}
+          buttonType={ButtonType.Primary}
+          disabled={!continueEnabled}
+        >
         </Button>
       </View>
     </BiometryControl>

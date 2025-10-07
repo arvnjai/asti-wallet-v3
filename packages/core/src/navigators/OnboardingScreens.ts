@@ -3,7 +3,9 @@ import { StackNavigationOptions, TransitionPresets } from '@react-navigation/sta
 import type { StackNavigationEventMap } from '@react-navigation/stack/lib/typescript/src/types'
 import { TFunction } from 'i18next'
 
+
 import { ScreenOptionsType, Screens } from '../types/navigators'
+import { View } from 'react-native'
 
 type ScreenOptions = RouteConfig<
   ParamListBase,
@@ -25,7 +27,9 @@ interface ScreenComponents {
   OnboardingScreen: React.FC
   CreatePINScreen: React.FC
   EnterPINScreen: React.FC
+  PINExplainerScreen: React.FC
 }
+
 
 export const getOnboardingScreens = (
   t: TFunction,
@@ -71,13 +75,24 @@ export const getOnboardingScreens = (
     }),
   },
   {
+    name: Screens.ExplainPIN,
+    children: components.PINExplainerScreen,
+    options: ()=>({
+      ...TransitionPresets.SlideFromRightIOS,
+      title:t('Screens.ExplainPIN'),
+      headerLeft: () => false,
+      headerShown: false,
+      ...ScreenOptionsDictionary[Screens.ExplainPIN],
+    })
+  },
+  {
     name: Screens.CreatePIN,
     children: components.CreatePINScreen,
     initialParams: {},
     options: () => ({
       ...TransitionPresets.SlideFromRightIOS,
-      title: t('Screens.CreatePIN'),
-      headerLeft: () => false,
+      title: '',
+      
       ...ScreenOptionsDictionary[Screens.CreatePIN],
     }),
   },
@@ -104,9 +119,8 @@ export const getOnboardingScreens = (
     name: Screens.Biometry,
     options: () => ({
       ...TransitionPresets.SlideFromRightIOS,
-      title: t('Screens.Biometry'),
-      headerShown: false,
-      headerLeft: () => false,
+      title: '',
+      
       ...ScreenOptionsDictionary[Screens.Biometry],
     }),
     component: components.Biometry,

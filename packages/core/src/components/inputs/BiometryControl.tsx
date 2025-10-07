@@ -31,7 +31,7 @@ const BiometryControl: React.FC<BiometryControlProps> = ({ biometryEnabled, onBi
   const styles = StyleSheet.create({
     container: {
       height: '100%',
-      padding: 20,
+      paddingHorizontal: 20,
       backgroundColor: ColorPalette.brand.primaryBackground,
     },
     image: {
@@ -49,7 +49,7 @@ const BiometryControl: React.FC<BiometryControlProps> = ({ biometryEnabled, onBi
       fontSize: 32,
       textAlign: 'center',
       fontWeight: 'bold',
-      marginTop: 50,
+      marginTop: 30,
       color: '#042645',
     },
     toggleButtonContainer:{
