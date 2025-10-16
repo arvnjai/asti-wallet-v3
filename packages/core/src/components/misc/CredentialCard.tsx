@@ -1,7 +1,7 @@
 import { CredentialExchangeRecord, MdocRecord, SdJwtVcRecord, W3cCredentialRecord } from '@credo-ts/core'
-import { Attribute, BrandingOverlayType, CredentialOverlay, Predicate } from '@bifold/oca/build/legacy'
+import { Attribute, BrandingOverlayType, CredentialOverlay, Field, Predicate } from '@bifold/oca/build/legacy'
 import React, { useEffect, useState } from 'react'
-import { ViewStyle, Text } from 'react-native'
+import { ViewStyle, Text ,View} from 'react-native'
 
 import { TOKENS, useServices } from '../../container-api'
 import { useTheme } from '../../contexts/theme'
@@ -81,6 +81,7 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
 
   const getCredOverlayType = (type: BrandingOverlayType) => {
     const isBranding10 = bundleResolver.getBrandingOverlayType() === BrandingOverlayType.Branding10
+    
     if (proof) {
       return (
         <>
@@ -98,7 +99,6 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
           credentialErrors={credentialErrors ?? []}
           brandingOverlayType={bundleResolver.getBrandingOverlayType()}
         />
-        <Text>Ey here</Text>
         </>
       )
     }
@@ -115,10 +115,8 @@ const CredentialCard: React.FC<CredentialCardProps> = ({
             onPress={onPress}
             credentialErrors={credentialErrors ?? []}
             brandingOverlayType={bundleResolver.getBrandingOverlayType()}
-            elevated={bundleResolver.getBrandingOverlayType() === BrandingOverlayType.Branding11}
+            elevated
           />
-          <Text>Ey here 23</Text>
-         <Text>{bundleResolver.getBrandingOverlayType()}</Text>
           </>
         )
       }

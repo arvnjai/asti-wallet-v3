@@ -52,13 +52,13 @@ const Record: React.FC<RecordProps> = ({
     },
   })
 
-  const hideAll = useCallback((): void => {
+  /*const hideAll = useCallback((): void => {
     setShown(fields.map(() => false))
   }, [fields])
 
   useEffect(() => {
     hideAll()
-  }, [hideAll])
+  }, [hideAll])*/
 
   const formatIssued = (d?: Date) => {
     if (!d) return '';
@@ -69,10 +69,11 @@ const Record: React.FC<RecordProps> = ({
       hour: 'numeric',
       minute: '2-digit',
       hour12: true,
-      // timeZone: 'Asia/Manila', // ← uncomment if you want a fixed TZ
+      timeZone: 'Asia/Manila', // ← uncomment if you want a fixed TZ
     });
     // Turn "AM/PM" into "Am/Pm"
-    return s.replace(/\b([AP])M\b/, '$1m');
+    //.replace(/\b([ap])m\b/, '$1m')
+    return s;
   };
   return (
     <View
@@ -80,7 +81,7 @@ const Record: React.FC<RecordProps> = ({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        height: '100%'
+        height: '100%',
       }}
     >
       <View>
@@ -88,7 +89,8 @@ const Record: React.FC<RecordProps> = ({
         <View
           style={{
             marginHorizontal: '7%',
-            borderWidth: 2,
+            borderRadius: 10,
+            borderWidth: 1,
             borderColor: 'black'
           }}
         >
@@ -97,13 +99,13 @@ const Record: React.FC<RecordProps> = ({
           {fields.map((attr, index,) => (
               <RecordField
                 field={attr}
-                hideFieldValue={hideFieldValues}
+                //hideFieldValue={hideFieldValues}
                 onToggleViewPressed={() => {
                   const newShowState = [...shown]
                   newShowState[index] = !shown[index]
                   setShown(newShowState)
                 }}
-                shown={hideFieldValues ? !!shown[index] : true}
+                shown={hideFieldValues ? !shown[index] : true}
                 hideBottomBorder={index === fields.length - 1}
               />
           ))}

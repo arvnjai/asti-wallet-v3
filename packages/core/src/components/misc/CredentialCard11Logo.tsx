@@ -34,7 +34,7 @@ const CredentialCard11Logo: React.FC<CredentialCardLogo> = ({ noLogoText, overla
             resizeMode: 'cover',
             width: logoHeight,
             height: logoHeight,
-            borderRadius: 8,
+            borderRadius: 30,
           }}
           testID={testIdWithKey('Logo')}
         />

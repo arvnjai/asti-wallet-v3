@@ -5,13 +5,13 @@ import { useNavigation } from '@react-navigation/native'
 import startCase from 'lodash.startcase'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FlatList, Image, ImageBackground, Linking, View, ViewStyle, TouchableOpacity, ColorValue } from 'react-native'
+import { FlatList, Image, ImageBackground, Linking, View, ViewStyle, TouchableOpacity, ColorValue, Text } from 'react-native'
 import Icon from 'react-native-vector-icons/MaterialIcons'
 
 import { TOKENS, useServices } from '../../container-api'
 import { useTheme } from '../../contexts/theme'
 import { GenericFn } from '../../types/fn'
-import { credentialTextColor, getCredentialIdentifiers, toImageSource } from '../../utils/credential'
+import { credentialTextColor, getCredentialIdentifiers, toImageSource, formatCredentialRole } from '../../utils/credential'
 import {
   formatIfDate,
   useCredentialConnectionLabel,
@@ -22,12 +22,14 @@ import {
 import { shadeIsLightOrDark, Shade } from '../../utils/luminance'
 import { testIdWithKey } from '../../utils/testable'
 
+import RecordField from '../record/RecordField' 
 import CardWatermark from './CardWatermark'
 import CredentialActionFooter from './CredentialCard11ActionFooter'
 import CredentialCard11Logo from './CredentialCard11Logo'
 import useCredentialCardStyles from '../../hooks/credential-card-styles'
 import CredentialIssuerBody from './CredentialCard11Issuer'
 import { ThemedText } from '../texts/ThemedText'
+import format from '@testing-library/react-native/build/helpers/format'
 
 export enum CredentialErrors {
   Revoked, // Credential has been revoked
@@ -52,7 +54,7 @@ interface CredentialCard11Props {
   hideSlice?: boolean
   extraOverlayParameter?: Attribute | undefined
   brandingOverlayType?: BrandingOverlayType
-}
+  }
 
 /*
   A card is defined as a nx8 (height/rows x width/columns) grid.
@@ -103,7 +105,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
 }) => {
   const [dimensions, setDimensions] = useState({ cardWidth: 0, cardHeight: 0 })
   const { i18n, t } = useTranslation()
-  const { ColorPalette, ListItems } = useTheme()
+  const { ColorPalette, ListItems, TextTheme   } = useTheme()
   const [flaggedAttributes, setFlaggedAttributes] = useState<string[]>()
   const [allPI, setAllPI] = useState<boolean>()
   const credentialConnectionLabel = useCredentialConnectionLabel(credential)
@@ -264,7 +266,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
           styles.textContainer,
           {
             lineHeight: 19,
-            opacity: 0.8,
+            opacity: 0.5,
           },
         ]}
         testID={testIdWithKey('AttributeName')}
@@ -285,7 +287,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
           size={ListItems.recordAttributeText.fontSize}
         />
         <ThemedText
-          variant="labelSubtitle"
+          variant="labelText"
           testID={testIdWithKey('AttributeErrorText')}
           style={[
             styles.textContainer,
@@ -312,7 +314,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
             variant="bold"
             style={[
               styles.textContainer,
-              { color: warn ? ColorPalette.notification.warnText : styles.textContainer.color },
+              { color: warn ? ColorPalette.notification.warnText : 'black' },
             ]}
             testID={testIdWithKey('AttributeValue')}
           >
@@ -324,8 +326,12 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
   }
 
   const renderCardAttribute = (item: Attribute & Predicate) => {
-    const { label, value } = parseAttribute(item)
-    const parsedValue = formatIfDate(item.format, value) ?? ''
+    let { label, value } = parseAttribute(item)
+    if (label === 'role'){
+      value = formatCredentialRole(value)
+    }
+
+    const parsedValue = formatIfDate(item?.format, value ?? '') ?? ''
     return (
       <View style={styles.cardAttributeContainer}>
         {/* Render attribute label */}
@@ -370,6 +376,96 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
           item.satisfied === false && <AttributeErrorLabel errorMessage={t('ProofRequest.PredicateNotSatisfied')} />}
       </View>
     )
+  }
+  const handleFormatRole = (data: any) => {
+    if (!data?.value) return null
+ 
+    const formattedRole = formatCredentialRole(data.value)
+    if (!formattedRole) return null
+ 
+    return (
+      <>
+        <View style={{ flexDirection: 'row' }}>
+          <Text
+            style={[
+              TextTheme.label,
+              styles.textContainer,
+              {
+                fontSize: 15,
+                lineHeight: 24,
+                opacity: 0.5,
+                flex: 1,
+                flexWrap: 'wrap',
+                marginTop: 10,
+                fontWeight: 'normal'
+              },
+            ]}
+          >
+            Role
+          </Text>
+        </View>
+        <View style={{ flexDirection: 'row' }}>
+          <Text
+            style={[
+              TextTheme.label,
+              styles.textContainer,
+              {
+                fontSize: 18,
+                lineHeight: 24,
+                flex: 1,
+                flexWrap: 'wrap',
+              },
+            ]}
+          >
+            {formattedRole}
+          </Text>
+        </View>
+      </>
+    )
+  }
+ 
+  const handleRenderEmail = (data: any) => {
+    if (data?.value) {
+      return (
+        <>
+          <View style={{ flexDirection: 'row'}}>
+            <Text
+              style={[
+                TextTheme.label,
+                styles.textContainer,
+                {
+                  marginTop: 10,
+                  fontSize: 15,
+                  lineHeight: 24,
+                  opacity: 0.5,
+                  flex: 1,
+                  fontWeight: 'normal',
+                },
+              ]}
+            >
+              Email
+            </Text>
+          </View>
+          <View style={{ flexDirection: 'row' }}>
+            <Text
+              style={[
+                TextTheme.label,
+                styles.textContainer,
+                {
+                  fontSize: 18,
+                  lineHeight: 19,
+                  
+                  flex: 1,
+                  flexWrap: 'wrap',
+                },
+              ]}
+            >
+              {data?.value?.toString()}
+            </Text>
+          </View>
+        </>
+      )
+    }
   }
 
   const CredentialCardPrimaryBodyFooter: React.FC = () => {
@@ -420,6 +516,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
           <ThemedText
             variant="bold"
             testID={testIdWithKey('CredentialName')}
+            
             style={[
               styles.textContainer,
               styles.credentialName,
@@ -428,9 +525,18 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
               },
             ]}
           >
-            {overlay.metaOverlay?.name} Testing here in Credential 11
+            {overlay.metaOverlay?.name}  
           </ThemedText>
+          
         </View>
+        {proof === undefined &&(
+  
+            <>
+              {handleRenderEmail(overlay?.presentationFields?.[0])}
+              {handleFormatRole(overlay?.presentationFields?.[1])}
+            </>
+
+          )}
         {extraOverlayParameter && !displayItems && (
           <View style={{ flex: 1, justifyContent: 'flex-end' }}>
             <ThemedText
@@ -515,7 +621,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
           style={[
             styles.secondaryBodyContainer,
             {
-              backgroundColor: 'transparent',
+              backgroundColor: 'white',
               overflow: 'hidden',
             },
           ]}
@@ -546,7 +652,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
           />
         ) : (
           !(proof || getSecondaryBackgroundColor(overlay, proof)) && (
-            <View
+            <View //Credential Card Half
               style={[
                 {
                   position: 'absolute',
@@ -554,7 +660,7 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
                   height: '100%',
                   borderTopLeftRadius: borderRadius,
                   borderBottomLeftRadius: borderRadius,
-                  backgroundColor: 'rgba(0,0,0,0.24)',
+                  backgroundColor:'#2C74B3'
                 },
               ]}
             />
@@ -660,11 +766,22 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
     return undefined
   }
   return overlay.bundle ? (
-    <View
+    <View 
       style={[
         styles.container,
         style,
-        { elevation: elevated ? 5 : 0, overflow: elevated ? 'visible' : 'hidden' },
+        elevated && {
+          // Shadow for iOS
+          shadowColor: '#000',
+          shadowOffset: {
+            width: 0,
+            height: 1,
+          },
+          shadowOpacity: 0.2,
+          shadowRadius: 8,
+          // Shadow for Android
+          elevation: 3,
+        },
         hasAltCredentials ? styles.selectedCred : undefined,
       ]}
       onLayout={(event) => {
@@ -673,26 +790,28 @@ const CredentialCard11: React.FC<CredentialCard11Props> = ({
     >
       <TouchableOpacity
         accessible={false}
-        accessibilityLabel={typeof onPress === 'undefined' ? undefined : t('Credentials.CredentialDetails')}
-        disabled={typeof onPress === 'undefined' ? true : false}
+        accessibilityLabel={onPress ? t('Credentials.CredentialDetails') : undefined}
+        disabled={!onPress}
         onPress={onPress}
-        style={[styles.container, style]}
         testID={testIdWithKey('ShowCredentialDetails')}
       >
-        <View testID={testIdWithKey('CredentialCard')} style={{ overflow: 'hidden' }}>
+        <View 
+          testID={testIdWithKey('CredentialCard')}
+          style={[styles.container, { overflow: 'hidden' }]}
+        >
           {overlay.metaOverlay?.watermark && (
             <CardWatermark
               width={dimensions.cardWidth}
               height={dimensions.cardHeight}
               style={{ color: fontColorWithHighContrast() }}
-              watermark={overlay.metaOverlay?.watermark}
+              watermark={overlay.metaOverlay.watermark}
             />
           )}
-          <CredentialCard
-            // if the credential is revoked and we are not in a proof context
-            // display a small error icon in the top right of the credential card
-            status={getCredentialStatus()}
-          />
+          <CredentialCard 
+          // if the credential is revoked and we are not in a proof context
+          // display a small error icon in the top right of the credential card
+          status={getCredentialStatus()} />
+          
         </View>
       </TouchableOpacity>
     </View>
