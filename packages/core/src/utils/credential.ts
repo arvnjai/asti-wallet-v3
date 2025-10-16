@@ -13,6 +13,31 @@ export const isValidAnonCredsCredential = (credential: CredentialExchangeRecord)
   )
 }
 
+export const formatCredentialRole = (input: any) => {
+  if (!input || input == null) {
+    return ''
+  }
+  const words: any = input.split('_')
+  // Fix for potential issue: ensure words is an array before map/join
+  if (!Array.isArray(words)) return input; 
+  
+  const formattedString: any = words.map((word: any) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')
+  return formattedString
+}
+
+// 2. Define the function that calls it SECOND
+export const updatePresentationFields = (fields: any) => {
+  return fields.map((field: any) => {
+    if (field.name === 'role') {
+      return {
+        ...field,
+        value: formatCredentialRole(field.value),
+      }
+    }
+    return field
+  })
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const credentialTextColor = (ColorPalette: any, hex?: string) => {
   const midpoint = 255 / 2

@@ -37,7 +37,7 @@ const CredentialCardLogo: React.FC<Props> = ({
       width: logoHeight * (fontScale > 1.7 ? 1.2 : 1),
       height: logoHeight * (fontScale > 1.7 ? 1.2 : 1),
       backgroundColor: '#ffffff',
-      borderRadius: 8,
+      borderRadius: 50,
       justifyContent: 'center',
       alignItems: 'center',
       ...(brandingOverlayType === BrandingOverlayType.Branding10 && {
@@ -58,13 +58,13 @@ const CredentialCardLogo: React.FC<Props> = ({
             resizeMode: 'cover',
             width: logoHeight,
             height: logoHeight,
-            borderRadius: 8,
+            borderRadius: 20,
           }}
         />
       ) : (
         <ThemedText
           variant="title"
-          style={{ fontSize: 0.5 * logoHeight, color: isBranding11 ? textColor : '#000' }}
+          style={{ fontSize: 0.5 * logoHeight, color: isBranding11 ? textColor : '#2C74B3' }}
           accessible={false}
         >
           {logoText}

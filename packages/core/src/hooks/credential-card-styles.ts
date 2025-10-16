@@ -14,11 +14,11 @@ const useCredentialCardStyles = (
   const { width, fontScale } = useWindowDimensions()
   const padding = width * 0.05
   const logoHeight = width * 0.12
-  const borderRadius = 10
+  const borderRadius = 15
 
   const styles = StyleSheet.create({
     container: {
-      backgroundColor: overlay.brandingOverlay?.primaryBackgroundColor,
+      backgroundColor: 'white',
       borderRadius: borderRadius,
       ...CredentialCardShadowTheme,
     },
@@ -66,10 +66,10 @@ const useCredentialCardStyles = (
       alignItems: 'center',
     },
     logoContainer: {
-      width: logoHeight * (fontScale > 1.7 ? 1.2 : 1),
-      height: logoHeight * (fontScale > 1.7 ? 1.2 : 1),
+      width: logoHeight * (fontScale > 1.7 ? 1.2 : 1.2),
+      height: logoHeight * (fontScale > 1.7 ? 1.2 : 1.2),
       backgroundColor: '#ffffff',
-      borderRadius: 8,
+      borderRadius: 40,
       justifyContent: 'center',
       alignItems: 'center',
       top: padding,
@@ -91,7 +91,7 @@ const useCredentialCardStyles = (
       color:
         proof && brandingOverlayType === BrandingOverlayType.Branding10
           ? TextTheme.normal.color
-          : credentialTextColor(ColorPalette, overlay.brandingOverlay?.primaryBackgroundColor),
+          : TextTheme.normal.color,
       flexShrink: 1,
       ...(brandingOverlayType === BrandingOverlayType.Branding11 && {
         fontSize: 16,
