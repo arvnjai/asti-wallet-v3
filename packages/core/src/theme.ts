@@ -658,7 +658,7 @@ export function createButtonsTheme(theme: { ColorPalette: IColorPalette; TextThe
     },
     credDecline: {
       padding: 20,
-      borderRadius: 10,
+      borderRadius: 15,
       backgroundColor: 'white',
       borderColor: theme.ColorPalette.brand.primary,
       borderWidth: 1,
