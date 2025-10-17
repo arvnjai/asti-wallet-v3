@@ -287,7 +287,7 @@ const QRScanner: React.FC<Props> = ({
                 )}
 
                 <View style={{ marginHorizontal: 24, height: 24, marginBottom: 60, flexDirection: 'row' }}>
-                  {showScanHelp && (
+                  {/*showScanHelp && (
                     <Pressable
                       accessibilityLabel={t('Scan.ScanHelp')}
                       accessibilityRole={'button'}
@@ -298,10 +298,11 @@ const QRScanner: React.FC<Props> = ({
                     >
                       <Icon name="help-circle" size={24} style={{ color: 'white' }} />
                     </Pressable>
-                  )}
+                  )*/}
 
                   <View style={{ width: 10, marginLeft: 'auto' }} />
-                  <QRScannerTorch active={torchActive} onPress={() => setTorchActive(!torchActive)} />
+                  {//<QRScannerTorch active={torchActive} onPress={() => setTorchActive(!torchActive)} />
+                  }
                 </View>
               </View>
             </View>

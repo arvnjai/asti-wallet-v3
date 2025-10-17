@@ -2,11 +2,12 @@ import { useAgent } from '@credo-ts/react-hooks'
 import { StackScreenProps } from '@react-navigation/stack'
 import React, { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Platform } from 'react-native'
+import { Platform, View, Linking } from 'react-native'
 import { PERMISSIONS, Permission, RESULTS, Rationale, check, request } from 'react-native-permissions'
 import Toast from 'react-native-toast-message'
 
 import QRScanner from '../components/misc/QRScanner'
+import DismissiblePopupModal from '../components/modals/DismissiblePopupModal'
 import CameraDisclosureModal from '../components/modals/CameraDisclosureModal'
 import { ToastType } from '../components/toast/BaseToast'
 import LoadingView from '../components/views/LoadingView'
@@ -16,6 +17,7 @@ import { BifoldError, QrCodeScanError } from '../types/error'
 import { ConnectStackParams } from '../types/navigators'
 import { PermissionContract } from '../types/permissions'
 import { connectFromScanOrDeepLink } from '../utils/helpers'
+import {Screens, TabStacks } from  '../types/navigators'
 
 export type ScanProps = StackScreenProps<ConnectStackParams>
 
@@ -24,7 +26,9 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
   const { t } = useTranslation()
   const [store] = useStore()
   const [loading, setLoading] = useState<boolean>(true)
-  const [showDisclosureModal, setShowDisclosureModal] = useState<boolean>(true)
+  //const [showDisclosureModal, setShowDisclosureModal] = useState<boolean>(true) //disclosure modal will not be shown
+  const [hasSeenDeniedPrompt, setHasSeenDeniedPrompt] = useState(false)
+  const [showSettingsPopup, setShowSettingsPopup] = useState(false)
   const [qrCodeScanError, setQrCodeScanError] = useState<QrCodeScanError | null>(null)
   const [{ enableImplicitInvitations, enableReuseConnections }, logger] = useServices([
     TOKENS.CONFIG,
@@ -80,7 +84,8 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
       try {
         const permissionResult = await method(permission, rationale)
         if (permissionResult === RESULTS.GRANTED) {
-          setShowDisclosureModal(false)
+          //setShowDisclosureModal(false)
+          setShowSettingsPopup(false)
           return true
         }
       } catch (error: unknown) {
@@ -104,30 +109,56 @@ const Scan: React.FC<ScanProps> = ({ navigation, route }) => {
     } else if (Platform.OS === 'ios') {
       return await permissionFlow(request, PERMISSIONS.IOS.CAMERA, rationale)
     }
-
     return false
   }
 
+
+
   useEffect(() => {
     const asyncEffect = async () => {
-      if (Platform.OS === 'android') {
-        await permissionFlow(check, PERMISSIONS.ANDROID.CAMERA)
-      } else if (Platform.OS === 'ios') {
-        await permissionFlow(check, PERMISSIONS.IOS.CAMERA)
+
+      if (hasSeenDeniedPrompt){
+        setLoading(false)
+        return
       }
+      const granted = await requestCameraUse()
+      if (!granted) {
+      setShowSettingsPopup(true)
+      setHasSeenDeniedPrompt(true)
+      
+    } 
       setLoading(false)
     }
 
     asyncEffect()
-  }, [permissionFlow])
+  }, [requestCameraUse, hasSeenDeniedPrompt]) 
+
 
   if (loading) {
     return <LoadingView />
   }
 
-  if (showDisclosureModal) {
-    return <CameraDisclosureModal requestCameraUse={requestCameraUse} />
-  }
+const onOpenSettingsDismissed = () => {
+  setShowSettingsPopup(false)
+  navigation.getParent()?.navigate(TabStacks.HomeStack, { screen: Screens.Home })    
+}
+
+const onOpenSettingsTouched = async () => {
+  await Linking.openSettings()
+  navigation.getParent()?.navigate(TabStacks.HomeStack, { screen: Screens.Home })
+}
+
+if (showSettingsPopup === true){
+  return(
+    <DismissiblePopupModal
+          title={t('CameraDisclosure.FailToOpen')}
+          description={t('CameraDisclosure.Description')}
+          onCallToActionLabel={t('CameraDisclosure.OpenSettings')}
+          onCallToActionPressed={onOpenSettingsTouched}
+          onDismissPressed={onOpenSettingsDismissed}
+        />
+  )
+}
 
   return (
     <QRScanner

@@ -49,10 +49,10 @@ const DismissiblePopupModal: React.FC<DismissiblePopupModalProps> = ({
       minWidth: width,
     },
     container: {
-      backgroundColor: ColorPalette.notification.info,
-      borderColor: ColorPalette.notification.infoBorder,
-      borderRadius: 5,
-      borderWidth: 1,
+      backgroundColor: 'white',
+      //borderColor: ColorPalette.notification.infoBorder,
+      borderRadius: 20,
+      //borderWidth: 1,
       padding: 10,
       minWidth: width - 2 * 25,
       maxWidth: width,
@@ -78,7 +78,7 @@ const DismissiblePopupModal: React.FC<DismissiblePopupModalProps> = ({
     headerText: {
       ...TextTheme.bold,
       alignSelf: 'flex-start',
-      color: ColorPalette.notification.infoText,
+      color: 'black',
     },
     scrollViewContentContainer: {
       flexGrow: 1,
@@ -89,10 +89,10 @@ const DismissiblePopupModal: React.FC<DismissiblePopupModalProps> = ({
     bodyText: {
       ...TextTheme.normal,
       paddingVertical: 16,
-      color: ColorPalette.notification.infoText,
+      color: 'black',
     },
     footer: {
-      paddingTop: 10,
+      paddingTop: 20,
     },
     infoIcon: {
       marginRight: 10,
@@ -145,8 +145,9 @@ const DismissiblePopupModal: React.FC<DismissiblePopupModalProps> = ({
                       {description}
                     </ThemedText>
                   </View>
-                </ScrollView>
-                {onCallToActionPressed && (
+                </ScrollView>                
+              </View>
+              {onCallToActionPressed && (
                   <View style={styles.footer}>
                     <Button
                       title={onCallToActionLabel || t('Global.Okay')}
@@ -157,7 +158,16 @@ const DismissiblePopupModal: React.FC<DismissiblePopupModalProps> = ({
                     />
                   </View>
                 )}
-              </View>
+                {onDismissPressed &&(
+                  <View style={styles.footer}>
+                    <Button
+                      title={t('Global.Close')}
+                      accessibilityLabel={onCallToActionLabel || t('Global.Okay')}
+                      buttonType={ButtonType.CredDecline}
+                      onPress={onDismissPressed}
+                    />
+                  </View>
+                )}
             </View>
           </TouchableWithoutFeedback>
         </View>

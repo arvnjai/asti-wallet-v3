@@ -195,10 +195,12 @@
     "AccessibilitySteps": "Step {{ stepOn }} of {{ stepsOutOf }} - {{ title }}"
   },
   "CameraDisclosure": {
+    "FailToOpen": "Failed to open camera",
+    "Description": "Access to the camera was denied. You can change permissions in the setting of your phone",
     "AllowCameraUse": "Allow camera use",
     "CameraDisclosure": "The camera is used to scan QR codes that initiate a credential offer or credential request. No information about the images is stored, used for analytics, or shared.",
     "ToContinueUsing": "To continue using the Aries Bifold scan feature, please allow camera permissions.",
-    "OpenSettings": "Open settings"
+    "OpenSettings": "Settings"
   },
   "ImportWallet":{
     "ImportWallet": "Import a wallet",
