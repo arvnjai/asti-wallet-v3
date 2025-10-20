@@ -135,7 +135,7 @@ const TabStack: React.FC = () => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }} edges={['left', 'right', 'top']}>
       <Tab.Navigator
-        initialRouteName={TabStacks.HomeStack}
+        initialRouteName={TabStacks.CredentialStack}
         screenOptions={{
           unmountOnBlur: true,
           tabBarStyle: {
