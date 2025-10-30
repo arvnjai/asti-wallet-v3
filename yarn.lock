@@ -2134,7 +2134,7 @@ __metadata:
     react-native-localize: "npm:~2.2.6"
     react-native-logs: "npm:~5.1.0"
     react-native-orientation-locker: "npm:~1.6.0"
-    react-native-permissions: "npm:~5.4.1"
+    react-native-permissions: "npm:~5.4.3"
     react-native-qrcode-svg: "npm:~6.2.0"
     react-native-safe-area-context: "npm:~4.8.2"
     react-native-scalable-image: "npm:~1.1.0"
@@ -2211,7 +2211,7 @@ __metadata:
     react-native-localize: ~2.2.6
     react-native-logs: ~5.1.0
     react-native-orientation-locker: "*"
-    react-native-permissions: ~5.4.1
+    react-native-permissions: ~5.4.3
     react-native-qrcode-svg: ~6.2.0
     react-native-safe-area-context: ~4.8.2
     react-native-screenguard: "*"
@@ -8576,7 +8576,7 @@ __metadata:
     react-native-localize: "npm:~2.2.6"
     react-native-logs: "npm:~5.1.0"
     react-native-orientation-locker: "npm:~1.6.0"
-    react-native-permissions: "npm:~5.4.1"
+    react-native-permissions: "npm:~5.4.3"
     react-native-qrcode-svg: "npm:~6.2.0"
     react-native-safe-area-context: "npm:~4.8.2"
     react-native-scalable-image: "npm:~1.1.0"
@@ -18252,9 +18252,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-permissions@npm:~5.4.1":
-  version: 5.4.1
-  resolution: "react-native-permissions@npm:5.4.1"
+"react-native-permissions@npm:~5.4.3":
+  version: 5.4.3
+  resolution: "react-native-permissions@npm:5.4.3"
   peerDependencies:
     react: ">=18.1.0"
     react-native: ">=0.70.0"
@@ -18262,7 +18262,7 @@ __metadata:
   peerDependenciesMeta:
     react-native-windows:
       optional: true
-  checksum: 10c0/9b56261eeb22ac57fe5e30a65bab0c06306fb022170fdddc5227979495002c2468671e74b74f75e8c97b7c3015e5c54cf6f1b3edd1abf922fda5b6a654bd5c88
+  checksum: 10c0/81006e94e4d8661e55ded49cb76f178e6b5746c603018155e074e1afb0a91f277d67ee07909da85b01146e6c8253e0e520cdb5cc0c28dea7938677697ae8228a
   languageName: node
   linkType: hard
 
